@@ -1,43 +1,55 @@
 //Escribir aqui los objetos
 object gimenez {
     var fondo = 300000
-    var precioEmpandas= 15
-    
-    method precioEmpanadas(_precioEmpandas){
-        precioEmpanadas = _precioEmpandas
+    var precioEmpanadas = 15
+
+    method precioEmpanadas() {
+        return precioEmpanadas
     }
 
-    method pagarSueldo(empleado){
-        fondo = fondo - sueldo.empleado
-        empleado.cobrarSueldo()
+    method precioEmpanadas(_precioEmpanadas) {
+        precioEmpanadas = _precioEmpanadas
+    }
+    method pagarSueldo(empleado) {
+        fondo = fondo - empleado.sueldo()
+        empleado.cobrarSueldo(
     }
 }
 
-object galvan{
-   var sueldo = 15000
-    method sueldo(){
+object galvan {
+    var sueldo = 15000
+        
+    method sueldo() {
         return sueldo
     }
-    method cobrarSueldo(){
-        totalCobrado += self.sueldo()
+     method sueldo(_sueldo) {
+        sueldo = _sueldo
+    }
+     method cobrarSueldo() {
     }
 }
 
-object baigorria{
-    var empandasvendidas = 0
-    var totalCobrado= 0
-    const precioPorEmpanda= 15 
-    method sueldo(){
-        return self empanadasVendidas() * precioPorEmpanda()
-    }
-    method vernder(empanadas){
-        empanadasVendidas += empandas
-    }
+object baigorria {
+    var empanadasVendidas = 0
+    const precioPorEmpanada = 15
+    var totalCobrado = 0
 
-    method cobrarSueldo(){
-     totalCobrado += self.sueldo()
+    method sueldo(){
+        return empanadasVendidas * precioPorEmpanada
+       empanadasVendidas += empanadas
     }
+   
+    method vender(empanadas) {
+        empanadasVendidas += empanadas
+    }
+   
+    method cobrarSueldo() {
+        totalCobrado += self.sueldo() 
+        empanadasVendidas = 0
+    }
+   
     method totalCobrado() {
         return totalCobrado
     }
+
 }
