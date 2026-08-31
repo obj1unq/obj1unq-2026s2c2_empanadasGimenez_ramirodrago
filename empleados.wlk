@@ -6,13 +6,24 @@ object gimenez {
     method precioEmpanadas() {
         return precioEmpanadas
     }
-
+    method fondo(){
+        return fondo
+    }
     method precioEmpanadas(_precioEmpanadas) {
         precioEmpanadas = _precioEmpanadas
     }
     method pagarSueldo(empleado) {
         fondo = fondo - empleado.sueldo()
-        empleado.cobrarSueldo(
+        empleado.cobrarSueldo()
+    }
+    method fondo(_fondo){
+        fondo = _fondo
+    }
+    method puedoPagar(empleado){
+        return empleado.sueldo() < fondo
+    } 
+    method validarPagarSueldo(empleado){
+        if( not self.puedoPagar(empleado)) self.error ("no se puede pagar el sueldo, fondo insuficiente")
     }
 }
 
@@ -27,7 +38,7 @@ object galvan {
         sueldo = _sueldo
     }
     method cobrarSueldo() {
-        saldo += self.sueldo
+        saldo += self.sueldo()
     }
     method deuda(){
         return saldo.min(0).abs()
@@ -48,7 +59,6 @@ object baigorria {
 
     method sueldo(){
         return empanadasVendidas * precioPorEmpanada
-       empanadasVendidas += empanadas
     }
    
     method vender(empanadas) {
