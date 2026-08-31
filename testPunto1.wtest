@@ -1,16 +1,24 @@
 import empleados.*
 
-test "punto1: Planteo inicial" {
+describe "pagar un sueldo con saldo insuficiente" {
+  test "gimenez paga" {
+    gimenez.fondo(500) //arrange
 
-  baigorria.vender(500)
-  galvan.sueldo(20000)
-  baigorria.vender(300)
-  assert.equals(12000, baigorria.sueldo())
-  assert.equals(20000, galvan.sueldo())
-  
-  gimenez.pagarSueldo(baigorria)
-  gimenez.pagarSueldo(galvan)
-  assert.equals(268000, gimenez.fondo())
-  
+    baigorria.vender(50) //act
+    gimenez.pagarSueldo(baigorria)// act
+    assert.equals(29250, gimenez.fondo()) // assert
+  } 
 }
+
+describe "pagar con saldo suficiente" {
+  test "gimenez paga" {
+    gimenez.fondo(30000) //arrange
+
+    baigorria.vender(50) //act
+    gimenez.pagarSueldo(baigorria)// act
+    assert.equals(29250, gimenez.fondo()) // assert
+  } 
+}
+
+
 
