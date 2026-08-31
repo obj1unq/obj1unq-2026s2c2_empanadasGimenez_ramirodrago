@@ -10,6 +10,15 @@ describe "pagar un sueldo con saldo insuficiente" {
   } 
 }
 
+describe "pagar con saldo suficiente" {
+  test "gimenez paga" {
+    gimenez.fondo(30000) //arrange
+
+    baigorria.vender(50) //act
+    gimenez.pagarSueldo(baigorria)// act
+    assert.equals(29250, gimenez.fondo()) // assert
+  } 
+}
 
 
 
